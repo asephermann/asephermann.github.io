@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showcase Kulkas Minuman Minimarket - Panduan Belanja Cepat</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Sembunyikan scrollbar namun tetap bisa di-scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Efek Pencahayaan LED Kulkas Minimarket */
+    .fridge-interior {
+      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 15%, #f1f5f9 50%, #e2e8f0 100%);
+      box-shadow: 
+        inset 6px 0 14px -4px rgba(56, 189, 248, 0.35),
+        inset -6px 0 14px -4px rgba(56, 189, 248, 0.35),
+        inset 0 8px 16px -4px rgba(255, 255, 255, 0.9);
+      position: relative;
+    }
+
+    /* Strip LED vertikal kiri & kanan di dalam kulkas */
+    .fridge-interior::before,
+    .fridge-interior::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 50%, #ffffff 100%);
+      box-shadow: 0 0 8px 1px rgba(125, 211, 252, 0.8);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .fridge-interior::before { left: 2px; }
+    .fridge-interior::after { right: 2px; }
+
+    /* Header Lightbox Kulkas */
+    .fridge-lightbox {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 85%, #bae6fd 100%);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Rak Kulkas & Strip Harga Kuning Khas Minimarket */
+    .fridge-shelf {
+      border-bottom: 4px solid #cbd5e1;
+      box-shadow: 0 4px 6px -2px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+
+    .price-rail {
+      background: linear-gradient(90deg, #fef08a 0%, #fde047 50%, #fef08a 100%);
+      border-top: 1px solid #eab308;
+      border-bottom: 1px solid #ca8a04;
+      height: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 4px;
+    }
+
+    /* Animasi Produk Saat Hover / Aktif */
+    .product-item {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, opacity 0.25s ease;
+      transform-origin: bottom center;
+    }
+    .product-item:hover {
+      transform: translateY(-4px) scale(1.08);
+      z-index: 20;
+    }
+    .product-dimmed {
+      opacity: 0.22;
+      filter: grayscale(85%);
+      transform: scale(0.95);
+    }
+    .product-highlighted {
+      filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.95));
+      animation: pulse-highlight 1.8s infinite;
+    }
+
+    @keyframes pulse-highlight {
+      0%, 100% { transform: translateY(0) scale(1.03); }
+      50% { transform: translateY(-3px) scale(1.09); }
+    }
+
+    /* Konfigurasi Carousel Mobile (<= 768px) */
+    @media (max-width: 768px) {
+      .showcase-container {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .fridge-unit {
+        flex: 0 0 92%;
+        scroll-snap-align: center;
+      }
+    }
+
+    /* Konfigurasi Grid Penuh Desktop (> 768px) */
+    @media (min-width: 769px) {
+      .showcase-container {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      .fridge-unit {
+        width: 100%;
+      }
+    }
+
+    /* Kilauan Kaca Pintu Kulkas Halus */
+    .glass-reflection {
+      background: linear-gradient(115deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0) 45%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- TOP HEADER & SMART DECISION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3">
+      <!-- Baris 1: Judul & Info Cepat -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/20">
+            <i data-lucide="snowflake" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+              Etalase Kulkas Minuman Minimarket
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              Arahkan kursor (desktop) atau ketuk produk (mobile) untuk cek harga & tandai sebelum ambil!
+            </p>
+          </div>
+        </div>
+
+        <!-- Pencarian Instan -->
+        <div class="relative w-full sm:w-72 md:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Cari merek, rasa, atau harga..." 
+            class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
+          >
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris 2: Filter Keputusan Cepat -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterChips">
+        <span class="text-xs font-semibold text-slate-400 mr-1 shrink-0 flex items-center gap-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Filter:
+        </span>
+        <button data-filter="all" class="filter-btn active px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0 transition">
+          Semua Produk (45)
+        </button>
+        <button data-filter="cheap" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          💸 Hemat &lt; Rp 6.000
+        </button>
+        <button data-filter="promo" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 shrink-0 transition">
+          🏷️ Sedang Promo
+        </button>
+        <button data-filter="nosugar" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 shrink-0 transition">
+          💧 Air Mineral / Tawar
+        </button>
+        <button data-filter="energy" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 shrink-0 transition">
+          ⚡ Kopi & Energi
+        </button>
+        <button data-filter="bestseller" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 shrink-0 transition">
+          ⭐ Paling Laris
+        </button>
+      </div>
+
+      <!-- Navigasi Pintu Kulkas Khusus Mobile -->
+      <div class="md:hidden mt-2.5 pt-2 border-t border-slate-100">
+        <div class="flex items-center justify-between gap-1">
+          <button id="prevFridgeBtn" class="p-1.5 rounded-lg bg-slate-100 text-slate-700 active:bg-slate-200" aria-label="Kulkas Sebelumnya">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          
+          <div class="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar px-1" id="mobileDoorTabs">
+            <!-- Diisi otomatis via JS -->
+          </div>
+
+          <button id="nextFridgeBtn" class="p-1.5 rounded-lg bg-slate-100 text-slate-700 active:bg-slate-200" aria-label="Kulkas Berikutnya">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATUS HASIL FILTER / PENCARIAN -->
+  <div id="filterBanner" class="hidden max-w-[1440px] w-full mx-auto px-4 pt-3">
+    <div class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-blue-900">
+      <div class="flex items-center gap-2">
+        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600 shrink-0"></i>
+        <span id="filterSummaryText">Menampilkan produk yang cocok...</span>
+      </div>
+      <button id="resetFilterBtn" class="font-bold text-blue-700 hover:underline">Reset Tampilan</button>
+    </div>
+  </div>
+
+  <!-- MAIN AREA: 5 PINTU KULKAS SHOWCASE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto pt-4 pb-6 md:px-4">
+    <!-- Hint Geser Mobile -->
+    <div class="md:hidden flex items-center justify-between px-4 mb-2 text-xs text-slate-500">
+      <span class="flex items-center gap-1"><i data-lucide="hand" class="w-3.5 h-3.5 text-blue-500"></i> Geser samping untuk pindah kulkas</span>
+      <div class="flex items-center gap-1.5" id="mobileDots">
+        <!-- Dots indicator -->
+      </div>
+    </div>
+
+    <!-- Container 5 Kulkas -->
+    <div id="showcaseContainer" class="showcase-container">
+      <!-- Dirender secara dinamis dari data produk minimarket -->
+    </div>
+  </main>
+
+  <!-- FLOATING HOVER TOOLTIP (DESKTOP) -->
+  <div id="hoverTooltip" class="fixed z-50 pointer-events-none hidden transition-opacity duration-150 opacity-0">
+    <div class="bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-slate-700/80 w-72">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <span id="ttLocation" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+          Pintu 1 • Rak 1
+        </span>
+        <span id="ttBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+          Dingin
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="ttVisual" class="w-14 h-20 rounded-xl bg-gradient-to-b from-slate-800 to-slate-950 border border-slate-700 flex items-center justify-center p-1.5 shrink-0 shadow-inner">
+          <!-- Pratinjau Kemasan Asli Diperbesar -->
+        </div>
+        <div class="min-w-0 flex-1">
+          <h4 id="ttName" class="font-bold text-sm text-white leading-snug">Nama Produk</h4>
+          <p id="ttVariant" class="text-xs text-slate-300 mt-0.5">Varian • 600 ml</p>
+          <div class="mt-2">
+            <span id="ttOldPrice" class="text-[11px] text-slate-400 line-through block hidden">Rp 7.500</span>
+            <span id="ttPrice" class="text-base font-extrabold text-yellow-400">Rp 4.000</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-2.5 pt-2 border-t border-slate-700/80 flex items-center justify-between">
+        <span class="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+          <i data-lucide="snowflake" class="w-3 h-3"></i> Siap Ambil Dingin
+        </span>
+        <span class="text-[11px] text-slate-200 flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded-lg">
+          <i data-lucide="plus-circle" class="w-3 h-3 text-emerald-400"></i> Klik tandai
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL / BOTTOM SHEET DETAIL PRODUK (MOBILE TAP & QUICK VIEW) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-in slide-in-from-bottom duration-200">
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="modalProductVisual" class="w-16 h-20 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center p-2 shrink-0">
+              <!-- SVG Mini Visual -->
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span id="modalLocation" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                  Pintu 1 • Rak 1
+                </span>
+                <span id="modalBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                  Best Seller
+                </span>
+              </div>
+              <h3 id="modalName" class="text-lg font-extrabold text-slate-900 leading-tight">Nama Produk</h3>
+              <p id="modalVariant" class="text-sm text-slate-500 mt-0.5">Varian • Ukuran</p>
+            </div>
+          </div>
+          <button id="closeModalBtn" class="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Harga Minimarket</span>
+            <div class="flex items-baseline gap-2">
+              <span id="modalPrice" class="text-2xl font-extrabold text-slate-900">Rp 5.000</span>
+              <span id="modalOldPrice" class="text-sm text-slate-400 line-through hidden">Rp 6.500</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-emerald-700 font-semibold bg-emerald-100 px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
+              <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Tersedia Dingin
+            </span>
+          </div>
+        </div>
+
+        <p id="modalDesc" class="mt-3 text-xs text-slate-600 leading-relaxed">
+          Deskripsi singkat produk untuk membantu Anda memilih minuman yang paling pas.
+        </p>
+
+        <div class="mt-5 flex gap-2.5">
+          <button id="modalToggleCartBtn" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Tandai untuk Dibeli</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR: DAFTAR PILIHAN / CATATAN AMBIL CEPAT -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-slate-900 text-white border-t border-slate-800 shadow-2xl">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div class="relative shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-white"></i>
+          </div>
+          <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-yellow-400 text-slate-950 text-xs font-extrabold flex items-center justify-center">
+            0
+          </span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Daftar Pilihan Anda:</span>
+            <span id="cartTotalPrice" class="text-sm sm:text-base font-extrabold text-yellow-400">Rp 0</span>
+          </div>
+          <p id="cartPreviewText" class="text-xs text-slate-300 truncate">
+            Belum ada minuman dipilih. Klik produk di rak untuk menandai posisi pintu & raknya.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openChecklistBtn" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i>
+          <span>Lihat Peta Ambil (<span id="btnCountText">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER / MODAL CHECKLIST BELANJA CEPAT -->
+  <div id="checklistModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="navigation" class="w-5 h-5 text-blue-600"></i>
+            Panduan Ambil Cepat di Minimarket
+          </h3>
+          <p class="text-xs text-slate-500">Urutan lokasi pintu & rak agar tidak perlu lama membuka kulkas</p>
+        </div>
+        <button id="closeChecklistBtn" class="p-2 rounded-full bg-white border border-slate-200 text-slate-500 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="checklistItemsContainer" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-2.5">
+        <!-- Daftar item yang ditandai -->
+      </div>
+
+      <div class="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-xs text-slate-500 block">Estimasi Total Bayar</span>
+          <span id="checklistTotalAmount" class="text-xl font-extrabold text-slate-900">Rp 0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="clearCartBtn" class="px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-bold">
+            Hapus Semua
+          </button>
+          <button id="closeChecklistDoneBtn" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 text-xs sm:text-sm font-bold">
+            Siap Belanja
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // DATA LENGKAP 5 PINTU KULKAS MINIMARKET (KEMASAN ASLI PRODUK INDONESIA)
+    // ============================================================================
+    const fridgesData = [
+      {
+        id: 1,
+        shortTitle: "1. Air Mineral",
+        title: "1. Air Mineral & Isotonik",
+        accent: "#0284c7",
+        shelves: [
+          {
+            level: 1,
+            products: [
+              { id: "p1-1", brand: "pocari", name: "Pocari Sweat Kaleng", variant: "Ion Supply Drink", size: "330 ml", price: 7500, badge: "Best Seller", tags: ["bestseller"], shape: "can", desc: "Minuman ion pengganti cairan tubuh dalam kaleng biru ikonik berombak putih." },
+              { id: "p1-2", brand: "mizone", name: "Mizone Activ", variant: "Lychee Lemon", size: "500 ml", price: 5500, badge: "Hemat", tags: ["cheap"], shape: "contoured-bottle", desc: "Botol biru bening berlekuk dengan elektrolit dan Vitamin B3, B6, B12." },
+              { id: "p1-3", brand: "youc1000-lemon", name: "You C1000 Lemon", variant: "Vitamin C 1000mg", size: "140 ml", price: 7500, badge: "Imun", tags: [], shape: "glass-mini", desc: "Botol kaca mungil khas dengan 1000mg Vitamin C rasa lemon segar." },
+              { id: "p1-4", brand: "youc1000-orange", name: "You C1000 Orange", variant: "Vitamin C 1000mg", size: "140 ml", price: 7500, badge: "Imun", tags: [], shape: "glass-mini", desc: "Suplemen kesehatan Vitamin C rasa jeruk segar dalam botol kaca." }
+            ]
+          },
+          {
+            level: 2,
+            products: [
+              { id: "p1-5", brand: "pocari", name: "Pocari Sweat 500ml", variant: "Botol PET", size: "500 ml", price: 8900, badge: "Best Seller", tags: ["bestseller"], shape: "bottle", desc: "Kemasan botol putih-biru ikonik untuk rehidrasi cepat saat beraktivitas." },
+              { id: "p1-6", brand: "pocari", name: "Pocari Sweat 900ml", variant: "Botol Medium", size: "900 ml", price: 13500, badge: "Stok", tags: [], shape: "tall-bottle", desc: "Ukuran 900ml lebih puas untuk olahraga atau perjalanan jauh." },
+              { id: "p1-7", brand: "isoplus", name: "Isoplus 7 Ion", variant: "Original", size: "350 ml", price: 4200, badge: "Promo", oldPrice: 5000, tags: ["cheap", "promo"], shape: "bottle", desc: "Botol putih-biru dengan 7 ion lengkap yang cepat diserap tubuh." },
+              { id: "p1-8", brand: "hydrococo", name: "Hydro Coco", variant: "Original Coconut", size: "250 ml", price: 6800, badge: "Alami", tags: [], shape: "carton", desc: "Kotak hijau Tetra Pak berisi air kelapa asli tanpa pengawet." }
+            ]
+          },
+          {
+            level: 3,
+            products: [
+              { id: "p1-9", brand: "leminerale", name: "Le Minerale 600ml", variant: "Air Mineral", size: "600 ml", price: 3800, badge: "Best Seller", tags: ["cheap", "nosugar", "bestseller"], shape: "ribbed-bottle", desc: "Botol bening bergaris horizontal dengan label biru muda & tutup biru." },
+              { id: "p1-10", brand: "aqua", name: "Aqua 600ml", variant: "Air Mineral", size: "600 ml", price: 4000, badge: "Best Seller", tags: ["cheap", "nosugar", "bestseller"], shape: "bottle", desc: "Botol air mineral legendaris dengan label siluet pegunungan biru." },
+              { id: "p1-11", brand: "pristine", name: "Pristine 8.6+", variant: "Air Alkaline", size: "600 ml", price: 5200, badge: "pH 8.6+", tags: ["cheap", "nosugar"], shape: "bottle", desc: "Kemasan biru-hitam elegan dengan air mineral ber-pH tinggi." },
+              { id: "p1-12", brand: "crystalin", name: "Crystalin 600ml", variant: "Air Mineral", size: "600 ml", price: 3200, badge: "Termurah", tags: ["cheap", "nosugar"], shape: "bottle", desc: "Air mineral beroksigen dengan label biru kristal yang menyegarkan." }
+            ]
+          },
+          {
+            level: 4,
+            products: [
+              { id: "p1-13", brand: "aqua", name: "Aqua 1500ml", variant: "Botol Besar", size: "1500 ml", price: 6500, badge: "Hemat", tags: ["nosugar", "bestseller"], shape: "tall-bottle", desc: "Kemasan besar 1.5L untuk kebutuhan hidrasi seharian." },
+              { id: "p1-14", brand: "leminerale", name: "Le Minerale 1500ml", variant: "Botol Besar", size: "1500 ml", price: 6200, badge: "Hemat", tags: ["nosugar"], shape: "tall-ribbed", desc: "Botol besar bergaris khas dengan segel tutup rapat." },
+              { id: "p1-15", brand: "vit", name: "VIT 600ml", variant: "Air Mineral", size: "600 ml", price: 3000, badge: "Hemat", tags: ["cheap", "nosugar"], shape: "bottle", desc: "Air mineral praktis label biru-merah dengan harga ekonomis." },
+              { id: "p1-16", brand: "vit", name: "VIT 1500ml", variant: "Botol Besar", size: "1500 ml", price: 5200, badge: "Hemat", tags: ["cheap", "nosugar"], shape: "tall-bottle", desc: "Air mineral ukuran keluarga 1.5 liter yang super hemat." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "2. Teh & Kopi",
+        title: "2. Teh & Kopi RTD",
+        accent: "#b45309",
+        shelves: [
+          {
+            level: 1,
+            products: [
+              { id: "p2-1", brand: "nescafe-orig", name: "Nescafé Original", variant: "Kaleng Kopi Susu", size: "220 ml", price: 7800, badge: "Kopi Kuat", tags: ["energy"], shape: "can", desc: "Kaleng merah-coklat khas dengan logo aksen Nescafé untuk energi instan." },
+              { id: "p2-2", brand: "nescafe-latte", name: "Nescafé Latte", variant: "Kaleng Creamy", size: "220 ml", price: 7800, badge: "Promo", oldPrice: 9000, tags: ["energy", "promo"], shape: "can", desc: "Kaleng krem-emas dengan perpaduan kopi robusta dan susu lembut." },
+              { id: "p2-3", brand: "kopi-kenangan", name: "Kopi Kenangan", variant: "Mantancino / Black", size: "220 ml", price: 9500, badge: "Cafe Style", tags: ["energy"], shape: "bottle", desc: "Botol putih minimalis dengan ikon hati merah khas Kopi Kenangan." },
+              { id: "p2-4", brand: "good-day", name: "Good Day Cappuccino", variant: "Originale", size: "250 ml", price: 6500, badge: "Favorit", tags: ["energy", "bestseller"], shape: "bottle", desc: "Botol merah-coklat ikonik dengan taburan rasa choco granule." }
+            ]
+          },
+          {
+            level: 2,
+            products: [
+              { id: "p2-5", brand: "golda", name: "Golda Coffee", variant: "Dolce Latte", size: "200 ml", price: 3500, badge: "Best Seller", tags: ["cheap", "energy", "bestseller"], shape: "bottle", desc: "Botol krem-emas mungil berisi kopi susu espresso yang creamy." },
+              { id: "p2-6", brand: "kopiko78", name: "Kopiko 78°C", variant: "Coffee Latte", size: "240 ml", price: 6800, badge: "Ekstrak 78°C", tags: ["energy"], shape: "bottle", desc: "Botol hitam-emas elegan diekstrak pada suhu optimal 78°C." },
+              { id: "p2-7", brand: "toracafe", name: "Tora Cafe", variant: "Iced Milky Latte", size: "180 ml", price: 4200, badge: "Hemat", tags: ["cheap", "energy"], shape: "bottle", desc: "Kopi susu dingin creamy dengan label biru-coklat modern." }
+            ]
+          },
+          {
+            level: 3,
+            products: [
+              { id: "p2-8", brand: "sosro-kotak", name: "Teh Botol Sosro Kotak", variant: "Original Jasmine", size: "250 ml", price: 4200, badge: "Legendaris", tags: ["cheap", "bestseller"], shape: "carton", desc: "Kotak merah-kuning ikonik dengan logo lingkaran merah Sosro." },
+              { id: "p2-9", brand: "sosro-pet", name: "Teh Botol Sosro PET", variant: "Botol 450ml", size: "450 ml", price: 5800, badge: "Best Seller", tags: ["cheap", "bestseller"], shape: "bottle", desc: "Teh melati asli dalam botol 450ml yang mantap diminum dingin." },
+              { id: "p2-10", brand: "pucuk", name: "Teh Pucuk Harum", variant: "Melati Original", size: "350 ml", price: 4000, badge: "Best Seller", tags: ["cheap", "bestseller"], shape: "bottle", desc: "Botol dengan tutup merah/hijau & ilustrasi pucuk daun teh segar." },
+              { id: "p2-11", brand: "frestea", name: "Frestea Apel & Melati", variant: "Botol Berlekuk", size: "350 ml", price: 4800, badge: "Promo", oldPrice: 5800, tags: ["cheap", "promo"], shape: "contoured-bottle", desc: "Botol berlekuk khas dengan label hijau daun dan kesegaran buah." }
+            ]
+          },
+          {
+            level: 4,
+            products: [
+              { id: "p2-12", brand: "nugreentea", name: "Nu Green Tea", variant: "Original & Honey", size: "450 ml", price: 6200, badge: "Teh Hijau", tags: [], shape: "tall-bottle", desc: "Botol hijau segar dengan ekstrak daun teh hijau dan madu." },
+              { id: "p2-13", brand: "ichitan", name: "Ichitan Thai Milk Tea", variant: "Thai Tea / Brown Sugar", size: "310 ml", price: 8500, badge: "Autentik", tags: [], shape: "bottle", desc: "Botol oranye-coklat khas racikan teh susu asli Thailand." },
+              { id: "p2-14", brand: "oiocha", name: "Ito En Oi Ocha", variant: "Unsweetened Green Tea", size: "500 ml", price: 7500, badge: "0 Kalori", tags: ["nosugar"], shape: "tall-bottle", desc: "Botol hijau tua Jepang dengan tulisan kanji vertikal tanpa gula." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "3. Soda & Jus",
+        title: "3. Soda & Jus Buah",
+        accent: "#dc2626",
+        shelves: [
+          {
+            level: 1,
+            products: [
+              { id: "p3-1", brand: "yakult", name: "Yakult Original", variant: "Pack 5 Botol", size: "5x65 ml", price: 10500, badge: "Probiotik", tags: ["bestseller"], shape: "yakult-pack", desc: "Deretan botol mungil berpinggang dengan tutup foil merah legendaris." },
+              { id: "p3-2", brand: "cimory-squeeze", name: "Cimory Squeeze", variant: "Original / Strawberry", size: "120 gr", price: 10200, badge: "Praktis", tags: ["bestseller"], shape: "pouch", desc: "Kemasan pouch ungu/pink modern dengan tutup ulir putih praktis." },
+              { id: "p3-3", brand: "kin-yogurt", name: "Kin Bulgarian Yogurt", variant: "Original / Berry", size: "200 ml", price: 8900, badge: "Creamy", tags: [], shape: "bottle", desc: "Botol yogurt putih-biru dengan kultur bakteri asli Bulgaria." }
+            ]
+          },
+          {
+            level: 2,
+            products: [
+              { id: "p3-4", brand: "cocacola", name: "Coca-Cola 390ml", variant: "Original Taste", size: "390 ml", price: 5500, badge: "Best Seller", tags: ["cheap", "bestseller"], shape: "contoured-bottle", desc: "Botol berkontur ikonik dengan label merah dan pita putih klasik." },
+              { id: "p3-5", brand: "sprite", name: "Sprite 390ml", variant: "Lemon Lime", size: "390 ml", price: 5500, badge: "Segar", tags: ["cheap", "bestseller"], shape: "bottle", desc: "Botol hijau cerah dengan logo biru-kuning lemon lime segar." },
+              { id: "p3-6", brand: "fanta", name: "Fanta Strawberry", variant: "Rasa Stroberi", size: "390 ml", price: 5500, badge: "Favorit", tags: ["cheap"], shape: "contoured-bottle", desc: "Botol bergelembung dengan label oranye-biru cerah rasa stroberi." },
+              { id: "p3-7", brand: "nipismadu", name: "Nipis Madu", variant: "Soda Jeruk Nipis", size: "330 ml", price: 4200, badge: "Viral", tags: ["cheap", "bestseller"], shape: "bottle", desc: "Botol hijau lime segar dengan perpaduan jeruk nipis dan madu." }
+            ]
+          },
+          {
+            level: 3,
+            products: [
+              { id: "p3-8", brand: "buavita-guava", name: "Buavita Guava", variant: "Jus Jambu Asli", size: "250 ml", price: 7800, badge: "Vitamin C", tags: ["bestseller"], shape: "carton", desc: "Kotak Tetra Pak dengan logo daun hijau Buavita dan gambar jambu merah." },
+              { id: "p3-9", brand: "buavita-mango", name: "Buavita Mango", variant: "Jus Mangga Asli", size: "250 ml", price: 7800, badge: "Jus Asli", tags: [], shape: "carton", desc: "Sari buah mangga harum manis dalam kemasan kotak higienis." },
+              { id: "p3-10", brand: "floridina", name: "Floridina Orange", variant: "Bulir Jeruk Utuh", size: "350 ml", price: 3800, badge: "Best Seller", tags: ["cheap", "bestseller"], shape: "bottle", desc: "Botol oranye cerah dengan bulir jeruk Florida asli yang melimpah." },
+              { id: "p3-11", brand: "minutemaid", name: "Minute Maid Pulpy", variant: "Orange", size: "300 ml", price: 6500, badge: "Bulir Asli", tags: [], shape: "bottle", desc: "Botol bertekstur dengan label hitam-oranye khas Minute Maid." }
+            ]
+          },
+          {
+            level: 4,
+            products: [
+              { id: "p3-12", brand: "cocacola", name: "Coca-Cola 1.5L", variant: "Botol Besar", size: "1500 ml", price: 13500, badge: "Sharing", tags: [], shape: "tall-bottle", desc: "Ukuran besar 1.5L untuk dinikmati bersama saat kumpul." },
+              { id: "p3-13", brand: "sprite", name: "Sprite 1.5L", variant: "Botol Besar", size: "1500 ml", price: 13500, badge: "Sharing", tags: [], shape: "tall-bottle", desc: "Kemasan keluarga 1.5 liter lebih hemat untuk rame-rame." },
+              { id: "p3-14", brand: "fanta", name: "Fanta Strawberry 1.5L", variant: "Botol Besar", size: "1500 ml", price: 13500, badge: "Promo", oldPrice: 15500, tags: ["promo"], shape: "tall-bottle", desc: "Soda stroberi ukuran besar dengan potongan harga spesial." },
+              { id: "p3-15", brand: "bigcola", name: "Big Cola 535ml", variant: "Original Cola", size: "535 ml", price: 4500, badge: "Isi Lebih Banyak", tags: ["cheap"], shape: "tall-bottle", desc: "Botol kola merah-hitam dengan volume ekstra 535ml harga hemat." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "4. Susu & Yogurt",
+        title: "4. Susu & Yogurt",
+        accent: "#2563eb",
+        shelves: [
+          {
+            level: 1,
+            products: [
+              { id: "p4-1", brand: "ultramilk-fc", name: "Ultra Milk Full Cream", variant: "Susu UHT Putih", size: "250 ml", price: 7200, badge: "Murni", tags: ["nosugar"], shape: "carton", desc: "Kotak biru tua-putih ikonik dengan percikan susu segar murni." },
+              { id: "p4-2", brand: "ultramilk-choc", name: "Ultra Milk Cokelat", variant: "Susu UHT Cokelat", size: "250 ml", price: 7200, badge: "Best Seller", tags: ["bestseller"], shape: "carton", desc: "Kotak coklat klasik Ultra Milk favorit segala usia." },
+              { id: "p4-3", brand: "ultramilk-straw", name: "Ultra Milk Strawberry", variant: "Susu UHT Stroberi", size: "250 ml", price: 7200, badge: "Dingin", tags: [], shape: "carton", desc: "Kotak pink manis dengan kesegaran susu UHT rasa stroberi." },
+              { id: "p4-4", brand: "ultramimi", name: "Ultra Mimi 125ml", variant: "Full Cream / Choco", size: "125 ml", price: 3800, badge: "Hemat", tags: ["cheap"], shape: "mini-carton", desc: "Kemasan kotak mungil praktis dengan sedotan untuk sekali minum." }
+            ]
+          },
+          {
+            level: 2,
+            products: [
+              { id: "p4-5", brand: "frisian-fc", name: "Frisian Flag Full Cream", variant: "Purefarm UHT", size: "225 ml", price: 5900, badge: "Hemat", tags: ["cheap", "nosugar"], shape: "carton", desc: "Kotak biru langit dengan logo pita bendera merah-putih-biru." },
+              { id: "p4-6", brand: "frisian-choc", name: "Frisian Flag Chocolate", variant: "Swiss Chocolate", size: "225 ml", price: 5900, badge: "Hemat", tags: ["cheap"], shape: "carton", desc: "Susu UHT rasa cokelat Swiss yang kaya rasa dan ekonomis." },
+              { id: "p4-7", brand: "indomilk-choc", name: "Indomilk UHT Cokelat", variant: "Susu Kotak", size: "250 ml", price: 6400, badge: "Favorit", tags: [], shape: "carton", desc: "Susu UHT coklat dengan gelombang susu creamy khas Indomilk." },
+              { id: "p4-8", brand: "indomilk-van", name: "Indomilk UHT Vanilla", variant: "Susu Kotak", size: "250 ml", price: 6400, badge: "Harum", tags: [], shape: "carton", desc: "Susu UHT rasa vanila lembut dalam kemasan biru muda-putih." }
+            ]
+          },
+          {
+            level: 3,
+            products: [
+              { id: "p4-9", brand: "cimory-choc", name: "Cimory Fresh Milk Choco", variant: "UHT Chocolate", size: "250 ml", price: 7800, badge: "Creamy", tags: [], shape: "carton", desc: "Kotak modern coklat gelap dengan ilustrasi pegunungan Cimory." },
+              { id: "p4-10", brand: "cimory-matcha", name: "Cimory Matcha / Marie", variant: "UHT Rasa Spesial", size: "250 ml", price: 7800, badge: "Viral", tags: ["bestseller"], shape: "carton", desc: "Varian rasa Matcha hijau & Marie Biscuit yang populer." },
+              { id: "p4-11", brand: "greenfields", name: "Greenfields Fresh Milk", variant: "UHT Pasture Raised", size: "250 ml", price: 8500, badge: "Premium", tags: ["nosugar"], shape: "carton", desc: "Kotak hijau-putih bersih dari peternakan sapi perah terpadu." }
+            ]
+          },
+          {
+            level: 4,
+            products: [
+              { id: "p4-12", brand: "bearbrand", name: "Bear Brand 189ml", variant: "Susu Steril Kaleng", size: "189 ml", price: 10800, badge: "Best Seller", tags: ["nosugar", "bestseller"], shape: "can", desc: "Kaleng putih ikonik dengan ilustrasi beruang putih murni 100% steril." },
+              { id: "p4-13", brand: "milo", name: "Milo UHT Active-Go", variant: "Kotak Cokelat Malt", size: "180 ml", price: 5800, badge: "Energi", tags: ["cheap", "energy"], shape: "carton", desc: "Kotak hijau olahraga khas Milo dengan energi cokelat malt." },
+              { id: "p4-14", brand: "dancow", name: "Dancow FortiGro UHT", variant: "Cokelat / Stroberi", size: "180 ml", price: 5200, badge: "Hemat", tags: ["cheap"], shape: "carton", desc: "Kotak kuning-merah Dancow kaya kalsium dan vitamin." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "5. Energi & Herbal",
+        title: "5. Energi, Herbal & Promo",
+        accent: "#e11d48",
+        shelves: [
+          {
+            level: 1,
+            products: [
+              { id: "p5-1", brand: "kratingdaeng", name: "Kratingdaeng Red Bull", variant: "Botol Kaca Energi", size: "150 ml", price: 6800, badge: "Best Seller", tags: ["energy", "bestseller"], shape: "glass-mini", desc: "Botol kaca coklat kecil tutup emas dengan logo dua banteng merah." },
+              { id: "p5-2", brand: "hemaviton", name: "Hemaviton Energy", variant: "Botol Kaca", size: "150 ml", price: 6500, badge: "Stamina", tags: ["energy"], shape: "glass-mini", desc: "Minuman energi botol kuning-merah dengan taurin & multivitamin." },
+              { id: "p5-3", brand: "extrajoss", name: "Extra Joss / Kuku Bima", variant: "Botol Siap Minum", size: "250 ml", price: 5000, badge: "Hemat", tags: ["cheap", "energy"], shape: "bottle", desc: "Minuman berenergi siap minum dengan aksen tinju kuning-merah." }
+            ]
+          },
+          {
+            level: 2,
+            products: [
+              { id: "p5-4", brand: "kakitiga", name: "Larutan Cap Kaki Tiga", variant: "Kaleng Leci / Jambu", size: "320 ml", price: 6800, badge: "Panas Dalam", tags: ["bestseller"], shape: "can", desc: "Kaleng penyegar dengan emblem logo Cap Kaki Tiga klasik." },
+              { id: "p5-5", brand: "ademsari", name: "Adem Sari Ching Ku", variant: "Kaleng Herbal", size: "320 ml", price: 7500, badge: "Herbal", tags: [], shape: "can", desc: "Kaleng emas-hijau dengan ekstrak herbal penyejuk tenggorokan." },
+              { id: "p5-6", brand: "cappanda", name: "Liang Teh Cap Panda", variant: "Kaleng Cincau", size: "310 ml", price: 6500, badge: "Sejuk", tags: [], shape: "can", desc: "Kaleng hitam-putih ikonik bergambar panda lucu penyegar panas dalam." }
+            ]
+          },
+          {
+            level: 3,
+            products: [
+              { id: "p5-7", brand: "kiranti", name: "Kiranti Datang Bulan", variant: "Botol Kaca Kunyit", size: "150 ml", price: 7200, badge: "Herbal Alami", tags: [], shape: "glass-mini", desc: "Botol kaca oranye khas dengan ramuan kunyit asam alami." },
+              { id: "p5-8", brand: "tolakangin", name: "Tolak Angin RTD", variant: "Sido Muncul Herbal", size: "150 ml", price: 7900, badge: "Herbal", tags: [], shape: "glass-mini", desc: "Kemasan kuning khas Sido Muncul untuk menjaga daya tahan tubuh." },
+              { id: "p5-9", brand: "luwak-koffie", name: "Luwak White Koffie", variant: "Botol RTD", size: "220 ml", price: 5800, badge: "Kopi Lembut", tags: ["cheap", "energy"], shape: "bottle", desc: "Botol putih-emas dengan kopi luwak rendah asam siap minum." }
+            ]
+          },
+          {
+            level: 4,
+            products: [
+              { id: "p5-10", brand: "pucuk", name: "Promo Teh Pucuk B2G1", variant: "Beli 2 Gratis 1", size: "3x350 ml", price: 8000, badge: "PROMO B2G1", oldPrice: 12000, tags: ["promo"], shape: "tall-bottle", desc: "Paket hemat Beli 2 Gratis 1 langsung di kasir minimarket!" },
+              { id: "p5-11", brand: "leminerale", name: "Promo Le Minerale 2x", variant: "Bundling Hemat", size: "2x600 ml", price: 6000, badge: "HEMAT PAKET", oldPrice: 7600, tags: ["cheap", "promo", "nosugar"], shape: "tall-ribbed", desc: "Ambil 2 botol Le Minerale 600ml hanya Rp 6.000." },
+              { id: "p5-12", brand: "pocari", name: "Promo Pocari Sweat", variant: "Harga Spesial", size: "500 ml", price: 6900, badge: "PROMO SPESIAL", oldPrice: 8900, tags: ["promo"], shape: "tall-bottle", desc: "Diskon spesial minggu ini untuk Pocari Sweat botol 500ml." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ============================================================================
+    // STATE APLIKASI
+    // ============================================================================
+    let state = {
+      searchQuery: "",
+      activeFilter: "all",
+      selectedItems: [],
+      activeMobileFridge: 0,
+      currentModalProduct: null
+    };
+
+    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    // ============================================================================
+    // GENERATOR ILUSTRASI SVG KEMASAN ASLI INDONESIA (AUTHENTIC PACKAGING)
+    // ============================================================================
+    function createPackagingSVG(product, isLarge = false) {
+      const w = isLarge ? 56 : 38;
+      const h = isLarge ? 78 : (product.shape.startsWith("tall") ? 64 : 52);
+      const b = product.brand;
+
+      // 1. POCARI SWEAT (Kaleng & Botol Biru Ombak Putih)
+      if (b === "pocari") {
+        if (product.shape === "can") {
+          return `
+            <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+              <rect x="7" y="2" width="24" height="3" rx="1.5" fill="#cbd5e1"/>
+              <rect x="6" y="4.5" width="26" height="44" rx="4" fill="#0284c7"/>
+              <path d="M6,26 Q19,19 32,27 L32,35 Q19,27 6,34 Z" fill="#ffffff"/>
+              <text x="19" y="16" font-size="4.4" font-weight="900" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">POCARI</text>
+              <text x="19" y="21" font-size="4.2" font-weight="800" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">SWEAT</text>
+              <rect x="8" y="5.5" width="3.5" height="42" rx="1.5" fill="rgba(255,255,255,0.28)"/>
+            </svg>`;
+        }
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="#0284c7"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="#e0f2fe"/>
+            <rect x="9" y="15" width="20" height="38" rx="4.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.6"/>
+            <rect x="9" y="22" width="20" height="20" fill="#0284c7"/>
+            <path d="M9,33 Q19,27 29,34 L29,39 Q19,32 9,38 Z" fill="#ffffff"/>
+            <text x="19" y="28.5" font-size="4.1" font-weight="900" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">POCARI</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.35)"/>
+          </svg>`;
+      }
+
+      // 2. LE MINERALE (Botol Bening Bergaris + Label Biru Muda + Tutup Biru)
+      if (b === "leminerale") {
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="#1d4ed8"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="#e0f2fe"/>
+            <rect x="9" y="15" width="20" height="38" rx="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="0.7"/>
+            <!-- Garis gelombang horizontal khas Le Minerale -->
+            <line x1="9.5" y1="19" x2="28.5" y2="19" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="9.5" y1="44" x2="28.5" y2="44" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="9.5" y1="48" x2="28.5" y2="48" stroke="#38bdf8" stroke-width="1.2"/>
+            <!-- Label Biru -->
+            <rect x="9" y="23" width="20" height="16" fill="#0284c7"/>
+            <path d="M9,35 Q19,31 29,35 L29,39 L9,39 Z" fill="#ffffff"/>
+            <text x="19" y="30" font-size="3.8" font-weight="800" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">Le Minerale</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+          </svg>`;
+      }
+
+      // 3. AQUA (Botol Gunung Biru Ikonik)
+      if (b === "aqua") {
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="#0369a1"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="#e0f2fe"/>
+            <rect x="9" y="15" width="20" height="38" rx="4" fill="#bae6fd" stroke="#38bdf8" stroke-width="0.7"/>
+            <rect x="9" y="23" width="20" height="16" fill="#0369a1"/>
+            <!-- Siluet Gunung Aqua -->
+            <polygon points="10,36 16,26 21,33 25,28 28,36" fill="#38bdf8"/>
+            <text x="19" y="32" font-size="4.8" font-weight="900" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">AQUA</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+          </svg>`;
+      }
+
+      // 4. MIZONE / ISOPLUS / PRISTINE / CRYSTALIN / VIT
+      if (["mizone", "isoplus", "pristine", "crystalin", "vit"].includes(b)) {
+        const cfg = {
+          mizone: { body: "#38bdf8", cap: "#facc15", labelBg: "#1d4ed8", text: "MIZONE", txtCol: "#facc15" },
+          isoplus: { body: "#f1f5f9", cap: "#0284c7", labelBg: "#0284c7", text: "ISOPLUS", txtCol: "#ffffff" },
+          pristine: { body: "#bae6fd", cap: "#0f172a", labelBg: "#0f172a", text: "Pristine", txtCol: "#38bdf8" },
+          crystalin: { body: "#e0f2fe", cap: "#2563eb", labelBg: "#1d4ed8", text: "Crystalin", txtCol: "#ffffff" },
+          vit: { body: "#e0f2fe", cap: "#dc2626", labelBg: "#1d4ed8", text: "VIT", txtCol: "#ffffff" }
+        }[b];
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="${cfg.cap}"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="${cfg.body}"/>
+            <rect x="9" y="15" width="20" height="38" rx="4.5" fill="${cfg.body}" stroke="#94a3b8" stroke-width="0.5"/>
+            <rect x="9" y="23" width="20" height="15" fill="${cfg.labelBg}"/>
+            <text x="19" y="32.5" font-size="4.3" font-weight="900" text-anchor="middle" fill="${cfg.txtCol}" font-family="Inter, sans-serif">${cfg.text}</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.4)"/>
+          </svg>`;
+      }
+
+      // 5. HYDRO COCO (Kotak Hijau Kelapa)
+      if (b === "hydrococo") {
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+            <polygon points="7,7 12,3 26,3 31,7" fill="#22c55e"/>
+            <rect x="16" y="1.5" width="6" height="2.5" rx="1" fill="#ffffff"/>
+            <rect x="7" y="7" width="24" height="41" rx="2" fill="#16a34a"/>
+            <circle cx="19" cy="36" r="6" fill="#15803d" stroke="#86efac" stroke-width="1"/>
+            <text x="19" y="20" font-size="4.2" font-weight="900" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">Hydro</text>
+            <text x="19" y="25.5" font-size="4.5" font-weight="900" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif">COCO</text>
+          </svg>`;
+      }
+
+      // 6. BOTOL KACA MUNGIL (You C1000, Kratingdaeng, Hemaviton, Kiranti, Tolak Angin)
+      if (product.shape === "glass-mini") {
+        const glassCfg = {
+          "youc1000-lemon": { glass: "#facc15", cap: "#ca8a04", label: "#fef08a", text: "C1000", txtCol: "#854d0e" },
+          "youc1000-orange": { glass: "#fb923c", cap: "#ea580c", label: "#ffedd5", text: "C1000", txtCol: "#9a3412" },
+          "kratingdaeng": { glass: "#78350f", cap: "#facc15", label: "#fef08a", text: "KRATING", txtCol: "#dc2626" },
+          "hemaviton": { glass: "#78350f", cap: "#dc2626", label: "#facc15", text: "HEMAVI", txtCol: "#b91c1c" },
+          "kiranti": { glass: "#9a3412", cap: "#ea580c", label: "#fb923c", text: "KIRANTI", txtCol: "#ffffff" },
+          "tolakangin": { glass: "#78350f", cap: "#facc15", label: "#facc15", text: "TOLAK", txtCol: "#1e293b" }
+        }[b] || { glass: "#78350f", cap: "#facc15", label: "#ffffff", text: "ENERGY", txtCol: "#0f172a" };
+
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+            <rect x="14" y="5" width="10" height="4.5" rx="1" fill="${glassCfg.cap}"/>
+            <path d="M14,9.5 L24,9.5 L27,18 L11,18 Z" fill="${glassCfg.glass}"/>
+            <rect x="10" y="18" width="18" height="30" rx="3.5" fill="${glassCfg.glass}"/>
+            <rect x="10" y="23" width="18" height="16" fill="${glassCfg.label}"/>
+            ${b === "kratingdaeng" ? `<circle cx="19" cy="27.5" r="2.2" fill="#facc15"/><circle cx="16.5" cy="28" r="1.5" fill="#dc2626"/><circle cx="21.5" cy="28" r="1.5" fill="#dc2626"/>` : ""}
+            <text x="19" y="35.5" font-size="3.9" font-weight="900" text-anchor="middle" fill="${glassCfg.txtCol}" font-family="Inter, sans-serif">${glassCfg.text}</text>
+            <rect x="12" y="19" width="2.5" height="27" rx="1" fill="rgba(255,255,255,0.28)"/>
+          </svg>`;
+      }
+
+      // 7. KOPI RTD (Nescafe, Kopi Kenangan, Good Day, Golda, Kopiko 78, Tora Cafe, Luwak)
+      if (["nescafe-orig", "nescafe-latte", "kopi-kenangan", "good-day", "golda", "kopiko78", "toracafe", "luwak-koffie"].includes(b)) {
+        if (product.shape === "can") {
+          const isOrig = b === "nescafe-orig";
+          return `
+            <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+              <rect x="7" y="2" width="24" height="3" rx="1.5" fill="#cbd5e1"/>
+              <rect x="6" y="4.5" width="26" height="44" rx="4" fill="${isOrig ? '#b91c1c' : '#d97706'}"/>
+              <rect x="6" y="17" width="26" height="16" fill="${isOrig ? '#451a03' : '#fef3c7'}"/>
+              <text x="19" y="26.5" font-size="4.3" font-weight="900" text-anchor="middle" fill="${isOrig ? '#ffffff' : '#78350f'}" font-family="Inter, sans-serif">NESCAFÉ</text>
+              <rect x="8" y="5.5" width="3.5" height="42" rx="1.5" fill="rgba(255,255,255,0.25)"/>
+            </svg>`;
+        }
+        const coffeeCfg = {
+          "kopi-kenangan": { body: "#f8fafc", cap: "#18181b", label: "#ffffff", text: "KENANGAN", txtCol: "#18181b", heart: true },
+          "good-day": { body: "#78350f", cap: "#dc2626", label: "#dc2626", text: "Good Day", txtCol: "#ffffff" },
+          "golda": { body: "#d6b38c", cap: "#78350f", label: "#facc15", text: "GOLDA", txtCol: "#451a03" },
+          "kopiko78": { body: "#18181b", cap: "#eab308", label: "#27272a", text: "KOPIKO 78", txtCol: "#facc15" },
+          "toracafe": { body: "#c29b70", cap: "#1d4ed8", label: "#1e40af", text: "ToraCafe", txtCol: "#ffffff" },
+          "luwak-koffie": { body: "#f1f5f9", cap: "#78350f", label: "#451a03", text: "LUWAK", txtCol: "#facc15" }
+        }[b];
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="${coffeeCfg.cap}"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="${coffeeCfg.body}"/>
+            <rect x="9" y="15" width="20" height="38" rx="4.5" fill="${coffeeCfg.body}" stroke="#cbd5e1" stroke-width="0.6"/>
+            <rect x="9" y="23" width="20" height="16" fill="${coffeeCfg.label}"/>
+            ${coffeeCfg.heart ? `<circle cx="19" cy="27" r="2.2" fill="#dc2626"/>` : ""}
+            <text x="19" y="${coffeeCfg.heart ? '35' : '32.5'}" font-size="3.9" font-weight="900" text-anchor="middle" fill="${coffeeCfg.txtCol}" font-family="Inter, sans-serif">${coffeeCfg.text}</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.3)"/>
+          </svg>`;
+      }
+
+      // 8. TEH RTD (Sosro, Teh Pucuk, Frestea, Nu Green Tea, Ichitan, Oi Ocha)
+      if (["sosro-kotak", "sosro-pet", "pucuk", "frestea", "nugreentea", "ichitan", "oiocha"].includes(b)) {
+        if (b === "sosro-kotak") {
+          return `
+            <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+              <polygon points="7,7 12,3 26,3 31,7" fill="#dc2626"/>
+              <rect x="7" y="7" width="24" height="41" rx="2" fill="#dc2626"/>
+              <rect x="7" y="26" width="24" height="22" fill="#facc15"/>
+              <circle cx="19" cy="24" r="7" fill="#b91c1c" stroke="#fef08a" stroke-width="1"/>
+              <text x="19" y="25.5" font-size="4.3" font-weight="900" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif">SOSRO</text>
+            </svg>`;
+        }
+        const teaCfg = {
+          "sosro-pet": { body: "#92400e", cap: "#dc2626", label: "#dc2626", text: "SOSRO", txtCol: "#facc15" },
+          "pucuk": { body: "#b45309", cap: "#dc2626", label: "#15803d", text: "PUCUK", txtCol: "#fef08a" },
+          "frestea": { body: "#d97706", cap: "#16a34a", label: "#16a34a", text: "FRESTEA", txtCol: "#ffffff" },
+          "nugreentea": { body: "#65a30d", cap: "#15803d", label: "#16a34a", text: "NU GREEN", txtCol: "#ffffff" },
+          "ichitan": { body: "#d97706", cap: "#ea580c", label: "#ea580c", text: "ICHITAN", txtCol: "#ffffff" },
+          "oiocha": { body: "#15803d", cap: "#14532d", label: "#166534", text: "OI OCHA", txtCol: "#fef08a" }
+        }[b];
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="${teaCfg.cap}"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="${teaCfg.body}"/>
+            <rect x="9" y="15" width="20" height="38" rx="4.5" fill="${teaCfg.body}"/>
+            <rect x="9" y="23" width="20" height="16" fill="${teaCfg.label}"/>
+            <text x="19" y="32.5" font-size="4.1" font-weight="900" text-anchor="middle" fill="${teaCfg.txtCol}" font-family="Inter, sans-serif">${teaCfg.text}</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.28)"/>
+          </svg>`;
+      }
+
+      // 9. YAKULT (Botol Mungil Berpinggang + Foil Merah)
+      if (b === "yakult") {
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+            <!-- Dua botol Yakult berdampingan -->
+            <g transform="translate(3, 6)">
+              <rect x="3" y="2" width="9" height="3" rx="1" fill="#dc2626"/>
+              <path d="M2,5 L13,5 L12,17 L13.5,24 L13.5,38 C13.5,40 12,41 10,41 L5,41 C3,41 1.5,40 1.5,38 L1.5,24 L3,17 Z" fill="#fef3c7" stroke="#cbd5e1" stroke-width="0.6"/>
+              <text x="7.5" y="29" font-size="3.6" font-weight="900" text-anchor="middle" fill="#dc2626" font-family="Inter, sans-serif">Yakult</text>
+            </g>
+            <g transform="translate(19, 6)">
+              <rect x="3" y="2" width="9" height="3" rx="1" fill="#dc2626"/>
+              <path d="M2,5 L13,5 L12,17 L13.5,24 L13.5,38 C13.5,40 12,41 10,41 L5,41 C3,41 1.5,40 1.5,38 L1.5,24 L3,17 Z" fill="#fef3c7" stroke="#cbd5e1" stroke-width="0.6"/>
+              <text x="7.5" y="29" font-size="3.6" font-weight="900" text-anchor="middle" fill="#dc2626" font-family="Inter, sans-serif">Yakult</text>
+            </g>
+          </svg>`;
+      }
+
+      // 10. CIMORY SQUEEZE POUCH
+      if (b === "cimory-squeeze") {
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+            <rect x="15.5" y="2" width="7" height="4.5" rx="1" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6"/>
+            <path d="M8,6.5 L30,6.5 L33,44 C33,46.5 31,48 28.5,48 L9.5,48 C7,48 5,46.5 5,44 Z" fill="#6d28d9"/>
+            <rect x="7" y="18" width="24" height="16" rx="2" fill="#ffffff"/>
+            <text x="19" y="26" font-size="4.2" font-weight="900" text-anchor="middle" fill="#4c1d95" font-family="Inter, sans-serif">Cimory</text>
+            <text x="19" y="31.5" font-size="3.5" font-weight="700" text-anchor="middle" fill="#ec4899" font-family="Inter, sans-serif">SQUEEZE</text>
+          </svg>`;
+      }
+
+      // 11. SODA & JUS BOTOL (Coca-Cola, Sprite, Fanta, Nipis Madu, Floridina, Minute Maid, Big Cola)
+      if (["cocacola", "sprite", "fanta", "nipismadu", "floridina", "minutemaid", "bigcola", "kin-yogurt", "extrajoss"].includes(b)) {
+        const sodaCfg = {
+          cocacola: { body: "#18181b", cap: "#dc2626", label: "#dc2626", text: "Coca-Cola", txtCol: "#ffffff", wave: true },
+          sprite: { body: "#16a34a", cap: "#15803d", label: "#15803d", text: "SPRITE", txtCol: "#facc15" },
+          fanta: { body: "#e11d48", cap: "#1d4ed8", label: "#f97316", text: "FANTA", txtCol: "#1e3a8a" },
+          nipismadu: { body: "#84cc16", cap: "#3f6212", label: "#4d7c0f", text: "NipisMadu", txtCol: "#fef08a" },
+          floridina: { body: "#f97316", cap: "#ea580c", label: "#ea580c", text: "FLORIDINA", txtCol: "#ffffff" },
+          minutemaid: { body: "#fb923c", cap: "#16a34a", label: "#18181b", text: "PULPY", txtCol: "#fb923c" },
+          bigcola: { body: "#09090b", cap: "#dc2626", label: "#dc2626", text: "BIG COLA", txtCol: "#ffffff" },
+          "kin-yogurt": { body: "#f8fafc", cap: "#1d4ed8", label: "#2563eb", text: "KIN", txtCol: "#ffffff" },
+          extrajoss: { body: "#eab308", cap: "#dc2626", label: "#dc2626", text: "EXTRAJOSS", txtCol: "#facc15" }
+        }[b];
+
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 56" class="drop-shadow-sm mx-auto">
+            <rect x="14.5" y="1" width="9" height="4" rx="1" fill="${sodaCfg.cap}"/>
+            <path d="M14.5,5 L23.5,5 L28,15 L10,15 Z" fill="${sodaCfg.body}"/>
+            <rect x="9" y="15" width="20" height="38" rx="4.5" fill="${sodaCfg.body}"/>
+            <rect x="9" y="23" width="20" height="16" fill="${sodaCfg.label}"/>
+            ${sodaCfg.wave ? `<path d="M9,34 Q19,30 29,34" stroke="#ffffff" stroke-width="1.3" fill="none"/>` : ""}
+            <text x="19" y="32" font-size="3.9" font-weight="900" text-anchor="middle" fill="${sodaCfg.txtCol}" font-family="Inter, sans-serif">${sodaCfg.text}</text>
+            <rect x="11" y="16" width="3" height="35" rx="1.5" fill="rgba(255,255,255,0.28)"/>
+          </svg>`;
+      }
+
+      // 12. SUSU KOTAK UHT & BUAVITA (Ultra Milk, Frisian Flag, Indomilk, Cimory, Greenfields, Milo, Dancow, Buavita)
+      if (product.shape === "carton" || product.shape === "mini-carton") {
+        const cartonCfg = {
+          "buavita-guava": { bg: "#f43f5e", top: "#16a34a", text: "Buavita", sub: "GUAVA", txtCol: "#ffffff" },
+          "buavita-mango": { bg: "#f59e0b", top: "#16a34a", text: "Buavita", sub: "MANGO", txtCol: "#ffffff" },
+          "ultramilk-fc": { bg: "#1e3a8a", top: "#ffffff", text: "ULTRA", sub: "FULL CREAM", txtCol: "#ffffff" },
+          "ultramilk-choc": { bg: "#5c2d16", top: "#facc15", text: "ULTRA", sub: "CHOCOLATE", txtCol: "#fef08a" },
+          "ultramilk-straw": { bg: "#ec4899", top: "#ffffff", text: "ULTRA", sub: "STRAWBERRY", txtCol: "#ffffff" },
+          "ultramimi": { bg: "#2563eb", top: "#facc15", text: "MIMI", sub: "125ml", txtCol: "#ffffff" },
+          "frisian-fc": { bg: "#0284c7", top: "#dc2626", text: "FRISIAN", sub: "FLAG", txtCol: "#ffffff" },
+          "frisian-choc": { bg: "#78350f", top: "#dc2626", text: "FRISIAN", sub: "CHOCO", txtCol: "#fef08a" },
+          "indomilk-choc": { bg: "#451a03", top: "#2563eb", text: "INDOMILK", sub: "CHOCO", txtCol: "#ffffff" },
+          "indomilk-van": { bg: "#38bdf8", top: "#1d4ed8", text: "INDOMILK", sub: "VANILLA", txtCol: "#1e3a8a" },
+          "cimory-choc": { bg: "#451a03", top: "#d97706", text: "Cimory", sub: "CHOCO", txtCol: "#ffffff" },
+          "cimory-matcha": { bg: "#15803d", top: "#86efac", text: "Cimory", sub: "MATCHA", txtCol: "#ffffff" },
+          "greenfields": { bg: "#f8fafc", top: "#16a34a", text: "Greenfields", sub: "FRESH", txtCol: "#15803d" },
+          "milo": { bg: "#15803d", top: "#451a03", text: "MILO", sub: "ACTIVE-GO", txtCol: "#ffffff" },
+          "dancow": { bg: "#facc15", top: "#dc2626", text: "DANCOW", sub: "FORTIGRO", txtCol: "#dc2626" }
+        }[b] || { bg: "#2563eb", top: "#ffffff", text: product.label, sub: "", txtCol: "#ffffff" };
+
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+            <polygon points="7,7 12,3 26,3 31,7" fill="${cartonCfg.top}"/>
+            <rect x="7" y="7" width="24" height="41" rx="2" fill="${cartonCfg.bg}" stroke="rgba(0,0,0,0.12)" stroke-width="0.6"/>
+            <rect x="8.5" y="8" width="3.5" height="39" fill="rgba(255,255,255,0.22)"/>
+            <text x="19" y="25" font-size="4.3" font-weight="900" text-anchor="middle" fill="${cartonCfg.txtCol}" font-family="Inter, sans-serif">${cartonCfg.text}</text>
+            <text x="19" y="31.5" font-size="3.1" font-weight="800" text-anchor="middle" fill="${cartonCfg.txtCol}" opacity="0.9" font-family="Inter, sans-serif">${cartonCfg.sub}</text>
+          </svg>`;
+      }
+
+      // 13. KALENG STERIL & HERBAL (Bear Brand, Cap Kaki Tiga, Adem Sari Ching Ku, Cap Panda)
+      const canCfg = {
+        bearbrand: { bg: "#f8fafc", band: "#e2e8f0", text: "BEAR", sub: "BRAND", txtCol: "#0f172a", bear: true },
+        kakitiga: { bg: "#ec4899", band: "#ffffff", text: "KAKI TIGA", sub: "LARUTAN", txtCol: "#be123c" },
+        ademsari: { bg: "#eab308", band: "#15803d", text: "CHING KU", sub: "ADEM SARI", txtCol: "#fef08a" },
+        cappanda: { bg: "#f8fafc", band: "#18181b", text: "CAP PANDA", sub: "LIANG TEH", txtCol: "#ffffff" }
+      }[b] || { bg: "#0284c7", band: "#ffffff", text: "DRINK", sub: "", txtCol: "#0f172a" };
+
+      return `
+        <svg width="${w}" height="${h}" viewBox="0 0 38 52" class="drop-shadow-sm mx-auto">
+          <rect x="7" y="2" width="24" height="3" rx="1.5" fill="#94a3b8"/>
+          <rect x="6" y="4.5" width="26" height="44" rx="4" fill="${canCfg.bg}" stroke="#cbd5e1" stroke-width="0.7"/>
+          <rect x="6" y="16" width="26" height="18" fill="${canCfg.band}"/>
+          ${canCfg.bear ? `<circle cx="19" cy="12" r="3" fill="#cbd5e1"/>` : ""}
+          <text x="19" y="25" font-size="3.9" font-weight="900" text-anchor="middle" fill="${canCfg.txtCol}" font-family="Inter, sans-serif">${canCfg.text}</text>
+          <text x="19" y="30.5" font-size="3" font-weight="700" text-anchor="middle" fill="${canCfg.txtCol}" font-family="Inter, sans-serif">${canCfg.sub}</text>
+          <rect x="8" y="5.5" width="3.5" height="42" rx="1.5" fill="rgba(255,255,255,0.35)"/>
+        </svg>`;
+    }
+
+    // ============================================================================
+    // LOGIKA PENCARIAN & FILTER PRODUK
+    // ============================================================================
+    function doesProductMatch(product, fridge) {
+      const q = state.searchQuery.trim().toLowerCase();
+      const f = state.activeFilter;
+
+      // Cek filter chip
+      let passFilter = true;
+      if (f === "cheap") passFilter = product.price < 6000;
+      else if (f === "promo") passFilter = product.tags.includes("promo");
+      else if (f === "nosugar") passFilter = product.tags.includes("nosugar");
+      else if (f === "energy") passFilter = product.tags.includes("energy");
+      else if (f === "bestseller") passFilter = product.tags.includes("bestseller");
+
+      if (!passFilter) return false;
+
+      // Cek pencarian teks
+      if (!q) return true;
+      const haystack = `${product.name} ${product.variant} ${product.size} ${product.badge} ${fridge.title} ${product.price}`.toLowerCase();
+      return haystack.includes(q);
+    }
+
+    // ============================================================================
+    // RENDER UTAMA 5 KULKAS & RAK PRODUK
+    // ============================================================================
+    function renderShowcases() {
+      const container = document.getElementById("showcaseContainer");
+      const isFiltering = state.searchQuery.trim() !== "" || state.activeFilter !== "all";
+      let matchCount = 0;
+      let matchedDoors = new Set();
+
+      container.innerHTML = fridgesData.map((fridge) => {
+        const shelvesHTML = fridge.shelves.map((shelf) => {
+          const productsHTML = shelf.products.map((prod) => {
+            const isMatch = doesProductMatch(prod, fridge);
+            if (isMatch && isFiltering) {
+              matchCount++;
+              matchedDoors.add(fridge.id);
+            }
+            const isSelected = state.selectedItems.some(item => item.id === prod.id);
+            const dimClass = isFiltering ? (isMatch ? "product-highlighted" : "product-dimmed") : "";
+
+            return `
+              <button 
+                type="button"
+                data-prod-id="${prod.id}"
+                data-fridge-id="${fridge.id}"
+                data-shelf-level="${shelf.level}"
+                class="product-item group relative flex flex-col items-center justify-end flex-1 pt-1 px-0.5 focus:outline-none ${dimClass}"
+                aria-label="${prod.name} - ${formatRp(prod.price)}"
+              >
+                <!-- Indikator Terpilih (Checklist) -->
+                ${isSelected ? `
+                  <span class="absolute -top-1 right-0.5 z-20 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow ring-2 ring-white">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+                  </span>
+                ` : ""}
+
+                <!-- Tag Promo Mini di atas produk -->
+                ${prod.tags.includes("promo") ? `
+                  <span class="absolute -top-1 left-0.5 z-10 px-1 py-0.2 rounded bg-rose-600 text-white text-[8px] font-extrabold leading-tight shadow-xs">
+                    PROMO
+                  </span>
+                ` : ""}
+
+                <!-- Ilustrasi Kemasan -->
+                <div class="w-full flex items-end justify-center">
+                  ${createPackagingSVG(prod, false)}
+                </div>
+
+                <!-- Label Nama Mini di Kaki Produk -->
+                <span class="mt-0.5 text-[9px] font-semibold text-slate-700 truncate max-w-[64px] leading-none group-hover:text-blue-700">
+                  ${prod.name.split(" ")[0]}
+                </span>
+              </button>
+            `;
+          }).join("");
+
+          // Label Harga Kuning di Bibir Rak
+          const priceTagsHTML = shelf.products.map((prod) => {
+            const shortPrice = (prod.price / 1000).toFixed(prod.price % 1000 === 0 ? 0 : 1).replace(".", ",");
+            return `
+              <span class="text-[8px] font-extrabold px-1 rounded-xs ${prod.tags.includes('promo') ? 'bg-rose-600 text-white' : 'text-slate-900'} leading-none">
+                ${shortPrice}rb
+              </span>
+            `;
+          }).join("");
+
+          return `
+            <div class="fridge-shelf flex flex-col justify-end pt-1.5 px-1.5">
+              <!-- Nomor Rak Tipis di Sisi Kiri -->
+              <span class="absolute top-1 left-1.5 text-[8px] font-bold text-slate-400/80 select-none">R${shelf.level}</span>
+              <!-- Baris Kemasan Produk -->
+              <div class="flex items-end justify-around gap-0.5 pb-0.5 min-h-[60px]">
+                ${productsHTML}
+              </div>
+              <!-- Strip Harga Kuning Khas Minimarket -->
+              <div class="price-rail -mx-1.5">
+                ${priceTagsHTML}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="fridge-unit bg-slate-900 rounded-2xl p-2 shadow-xl border border-slate-800 flex flex-col select-none">
+            <!-- Header Lightbox Kategori -->
+            <div class="fridge-lightbox rounded-t-xl px-2.5 py-2 mb-1.5 border border-slate-300 text-center">
+              <h2 class="text-xs sm:text-[13px] font-extrabold text-slate-900 tracking-tight truncate">
+                ${fridge.title}
+              </h2>
+            </div>
+
+            <!-- Bingkai Pintu Kaca Kulkas -->
+            <div class="relative rounded-b-xl overflow-hidden border-2 border-slate-800 flex-1 flex flex-col">
+              <!-- Interior LED Kulkas -->
+              <div class="fridge-interior flex-1 flex flex-col justify-between divide-y divide-slate-200/60">
+                ${shelvesHTML}
+              </div>
+
+              <!-- Gagang Pintu Hitam Elegan di Sisi Kiri -->
+              <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-24 bg-slate-950/90 rounded-r-md shadow-md pointer-events-none"></div>
+
+              <!-- Efek Kilauan Kaca -->
+              <div class="glass-reflection absolute inset-0"></div>
+            </div>
+
+            <!-- Kisi Ventilasi Bawah Kulkas -->
+            <div class="mt-1.5 h-2.5 rounded-b-lg bg-slate-950 flex items-center justify-center gap-1 px-3">
+              <div class="h-0.5 flex-1 bg-slate-800 rounded"></div>
+              <div class="h-0.5 flex-1 bg-slate-800 rounded"></div>
+              <div class="h-0.5 flex-1 bg-slate-800 rounded"></div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      // Update Banner Status Filter
+      const banner = document.getElementById("filterBanner");
+      const summaryText = document.getElementById("filterSummaryText");
+      if (isFiltering) {
+        banner.classList.remove("hidden");
+        if (matchCount > 0) {
+          const doorsList = Array.from(matchedDoors).map(d => `Pintu ${d}`).join(", ");
+          summaryText.innerHTML = `Ditemukan <strong>${matchCount} produk</strong> cocok di <strong>${doorsList}</strong> (disorot terang di rak).`;
+        } else {
+          summaryText.innerHTML = `Tidak ada minuman yang cocok dengan pencarian/filter tersebut.`;
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      attachProductEvents();
+    }
+
+    // ============================================================================
+    // INTERAKSI HOVER (DESKTOP) & TAP/KLIK (MOBILE + TANDAI BELANJA)
+    // ============================================================================
+    function findProductDetails(prodId) {
+      for (const fridge of fridgesData) {
+        for (const shelf of fridge.shelves) {
+          const prod = shelf.products.find(p => p.id === prodId);
+          if (prod) {
+            return { prod, fridge, shelf };
+          }
+        }
+      }
+      return null;
+    }
+
+    function attachProductEvents() {
+      const tooltip = document.getElementById("hoverTooltip");
+      const buttons = document.querySelectorAll(".product-item");
+
+      buttons.forEach(btn => {
+        const prodId = btn.dataset.prodId;
+
+        // Desktop Hover: Tampilkan Floating Tooltip Detail + Harga
+        btn.addEventListener("mouseenter", (e) => {
+          if (window.innerWidth <= 768) return; // Mobile pakai modal tap
+          const info = findProductDetails(prodId);
+          if (!info) return;
+
+          const { prod, fridge, shelf } = info;
+          document.getElementById("ttLocation").textContent = `Pintu ${fridge.id} • Rak ${shelf.level}`;
+          document.getElementById("ttBadge").textContent = prod.badge;
+          document.getElementById("ttVisual").innerHTML = createPackagingSVG(prod, true);
+          document.getElementById("ttName").textContent = prod.name;
+          document.getElementById("ttVariant").textContent = `${prod.variant} • ${prod.size}`;
+          document.getElementById("ttPrice").textContent = formatRp(prod.price);
+
+          const oldPriceEl = document.getElementById("ttOldPrice");
+          if (prod.oldPrice) {
+            oldPriceEl.textContent = formatRp(prod.oldPrice);
+            oldPriceEl.classList.remove("hidden");
+          } else {
+            oldPriceEl.classList.add("hidden");
+          }
+
+          tooltip.classList.remove("hidden");
+          requestAnimationFrame(() => tooltip.classList.remove("opacity-0"));
+          positionTooltip(e);
+        });
+
+        btn.addEventListener("mousemove", (e) => {
+          if (window.innerWidth <= 768) return;
+          positionTooltip(e);
+        });
+
+        btn.addEventListener("mouseleave", () => {
+          tooltip.classList.add("opacity-0");
+          setTimeout(() => {
+            if (tooltip.classList.contains("opacity-0")) {
+              tooltip.classList.add("hidden");
+            }
+          }, 150);
+        });
+
+        // Klik (Desktop: langsung tandai/buka quick-view; Mobile: buka modal detail lengkap)
+        btn.addEventListener("click", () => {
+          const info = findProductDetails(prodId);
+          if (!info) return;
+
+          if (window.innerWidth <= 768) {
+            openProductModal(info);
+          } else {
+            toggleSelectProduct(info);
+          }
+        });
+      });
+    }
+
+    function positionTooltip(e) {
+      const tooltip = document.getElementById("hoverTooltip");
+      const pad = 16;
+      const ttWidth = 256;
+      const ttHeight = 145;
+
+      let left = e.clientX + pad;
+      let top = e.clientY - ttHeight / 2;
+
+      // Cegah keluar layar kanan
+      if (left + ttWidth > window.innerWidth - 12) {
+        left = e.clientX - ttWidth - pad;
+      }
+      // Cegah keluar layar atas/bawah
+      if (top < 70) top = 70;
+      if (top + ttHeight > window.innerHeight - 70) {
+        top = window.innerHeight - ttHeight - 70;
+      }
+
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    // ============================================================================
+    // MODAL DETAIL PRODUK (MOBILE TAP)
+    // ============================================================================
+    function openProductModal(info) {
+      state.currentModalProduct = info;
+      const { prod, fridge, shelf } = info;
+
+      document.getElementById("modalProductVisual").innerHTML = createPackagingSVG(prod, true);
+      document.getElementById("modalLocation").textContent = `Pintu ${fridge.id} (${fridge.shortTitle}) • Rak ${shelf.level}`;
+      document.getElementById("modalBadge").textContent = prod.badge;
+      document.getElementById("modalName").textContent = prod.name;
+      document.getElementById("modalVariant").textContent = `${prod.variant} • ${prod.size}`;
+      document.getElementById("modalPrice").textContent = formatRp(prod.price);
+      document.getElementById("modalDesc").textContent = prod.desc;
+
+      const oldPriceEl = document.getElementById("modalOldPrice");
+      if (prod.oldPrice) {
+        oldPriceEl.textContent = formatRp(prod.oldPrice);
+        oldPriceEl.classList.remove("hidden");
+      } else {
+        oldPriceEl.classList.add("hidden");
+      }
+
+      updateModalButtonState();
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateModalButtonState() {
+      if (!state.currentModalProduct) return;
+      const isSelected = state.selectedItems.some(i => i.id === state.currentModalProduct.prod.id);
+      const btn = document.getElementById("modalToggleCartBtn");
+
+      if (isSelected) {
+        btn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition flex items-center justify-center gap-2";
+        btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Sudah Ditandai (Ketuk untuk Batal)</span>`;
+      } else {
+        btn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25";
+        btn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i><span>Tandai untuk Dibeli</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      state.currentModalProduct = null;
+    }
+
+    // ============================================================================
+    // MANAJEMEN DAFTAR PILIHAN / PETA AMBIL CEPAT
+    // ============================================================================
+    function toggleSelectProduct(info) {
+      const { prod, fridge, shelf } = info;
+      const existingIdx = state.selectedItems.findIndex(item => item.id === prod.id);
+
+      if (existingIdx > -1) {
+        state.selectedItems.splice(existingIdx, 1);
+      } else {
+        state.selectedItems.push({
+          ...prod,
+          fridgeId: fridge.id,
+          fridgeTitle: fridge.shortTitle,
+          shelfLevel: shelf.level
+        });
+      }
+
+      updateCartUI();
+      renderShowcases();
+    }
+
+    function updateCartUI() {
+      const count = state.selectedItems.length;
+      const total = state.selectedItems.reduce((sum, item) => sum + item.price, 0);
+
+      document.getElementById("cartCountBadge").textContent = count;
+      document.getElementById("btnCountText").textContent = count;
+      document.getElementById("cartTotalPrice").textContent = formatRp(total);
+      document.getElementById("checklistTotalAmount").textContent = formatRp(total);
+
+      const previewEl = document.getElementById("cartPreviewText");
+      if (count === 0) {
+        previewEl.textContent = "Belum ada minuman dipilih. Klik produk di rak untuk menandai posisi pintu & raknya.";
+      } else {
+        // Urutkan berdasarkan nomor pintu & rak
+        const sorted = [...state.selectedItems].sort((a, b) => (a.fridgeId - b.fridgeId) || (a.shelfLevel - b.shelfLevel));
+        previewEl.textContent = sorted.map(i => `${i.name} (Pintu ${i.fridgeId} R${i.shelfLevel})`).join(" • ");
+      }
+    }
+
+    function renderChecklistModal() {
+      const container = document.getElementById("checklistItemsContainer");
+      if (state.selectedItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-700">Daftar Pilihan Masih Kosong</p>
+            <p class="text-xs text-slate-500 mt-1">Klik minuman pada rak kulkas untuk mencatat lokasi pintu & harganya.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      // Urutkan rute ambil dari Pintu 1 ke Pintu 5
+      const sorted = [...state.selectedItems].sort((a, b) => (a.fridgeId - b.fridgeId) || (a.shelfLevel - b.shelfLevel));
+
+      container.innerHTML = sorted.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0">
+              ${createPackagingSVG(item, false)}
+            </div>
+            <div class="min-w-0">
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white mb-0.5">
+                Pintu ${item.fridgeId} • Rak ${item.shelfLevel}
+              </span>
+              <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+              <p class="text-xs text-slate-500">${item.variant} (${item.size}) • <strong class="text-slate-800">${formatRp(item.price)}</strong></p>
+            </div>
+          </div>
+          <button data-remove-id="${item.id}" class="remove-checklist-btn p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+
+      document.querySelectorAll(".remove-checklist-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.removeId;
+          state.selectedItems = state.selectedItems.filter(i => i.id !== id);
+          updateCartUI();
+          renderChecklistModal();
+          renderShowcases();
+        });
+      });
+    }
+
+    // ============================================================================
+    // NAVIGASI MOBILE CAROUSEL & SCROLL-SNAP SYNC
+    // ============================================================================
+    function initMobileNavigation() {
+      const tabsContainer = document.getElementById("mobileDoorTabs");
+      const dotsContainer = document.getElementById("mobileDots");
+      const showcaseContainer = document.getElementById("showcaseContainer");
+
+      tabsContainer.innerHTML = fridgesData.map((f, idx) => `
+        <button 
+          data-door-idx="${idx}" 
+          class="mobile-door-tab px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition ${idx === 0 ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600'}"
+        >
+          ${f.shortTitle}
+        </button>
+      `).join("");
+
+      dotsContainer.innerHTML = fridgesData.map((_, idx) => `
+        <span data-dot-idx="${idx}" class="mobile-dot h-1.5 rounded-full transition-all ${idx === 0 ? 'w-5 bg-blue-600' : 'w-1.5 bg-slate-300'}"></span>
+      `).join("");
+
+      const scrollToFridge = (index) => {
+        const clamped = Math.max(0, Math.min(fridgesData.length - 1, index));
+        const units = showcaseContainer.querySelectorAll(".fridge-unit");
+        if (units[clamped]) {
+          units[clamped].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      };
+
+      document.querySelectorAll(".mobile-door-tab").forEach(tab => {
+        tab.addEventListener("click", () => scrollToFridge(Number(tab.dataset.doorIdx)));
+      });
+
+      document.getElementById("prevFridgeBtn").addEventListener("click", () => {
+        scrollToFridge(state.activeMobileFridge - 1);
+      });
+
+      document.getElementById("nextFridgeBtn").addEventListener("click", () => {
+        scrollToFridge(state.activeMobileFridge + 1);
+      });
+
+      // Deteksi slide aktif saat pengguna menggeser kulkas secara horizontal
+      showcaseContainer.addEventListener("scroll", () => {
+        if (window.innerWidth > 768) return;
+        const scrollLeft = showcaseContainer.scrollLeft;
+        const unitWidth = showcaseContainer.querySelector(".fridge-unit")?.offsetWidth || 300;
+        const newIdx = Math.round(scrollLeft / unitWidth);
+
+        if (newIdx !== state.activeMobileFridge && newIdx >= 0 && newIdx < fridgesData.length) {
+          state.activeMobileFridge = newIdx;
+          updateMobileIndicators(newIdx);
+        }
+      }, { passive: true });
+    }
+
+    function updateMobileIndicators(activeIdx) {
+      document.querySelectorAll(".mobile-door-tab").forEach((tab, idx) => {
+        if (idx === activeIdx) {
+          tab.className = "mobile-door-tab px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition bg-blue-600 text-white shadow-xs";
+          tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        } else {
+          tab.className = "mobile-door-tab px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition bg-slate-100 text-slate-600";
+        }
+      });
+
+      document.querySelectorAll(".mobile-dot").forEach((dot, idx) => {
+        dot.className = `mobile-dot h-1.5 rounded-full transition-all ${idx === activeIdx ? 'w-5 bg-blue-600' : 'w-1.5 bg-slate-300'}`;
+      });
+    }
+
+    // ============================================================================
+    // INISIALISASI EVENT LISTENER UTAMA
+    // ============================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderShowcases();
+      initMobileNavigation();
+      lucide.createIcons();
+
+      // Pencarian Instan
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+        renderShowcases();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderShowcases();
+      });
+
+      // Filter Chips
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => {
+            b.classList.remove("bg-slate-900", "text-white", "active");
+            if (b.dataset.filter === "all") {
+              b.classList.add("bg-slate-100", "text-slate-700");
+            }
+          });
+          btn.classList.remove("bg-slate-100", "text-slate-700");
+          btn.classList.add("bg-slate-900", "text-white", "active");
+
+          state.activeFilter = btn.dataset.filter;
+          renderShowcases();
+        });
+      });
+
+      // Reset Filter Banner
+      document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        state.searchQuery = "";
+        state.activeFilter = "all";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        document.querySelector('.filter-btn[data-filter="all"]').click();
+      });
+
+      // Modal Detail Produk (Mobile)
+      document.getElementById("closeModalBtn").addEventListener("click", closeProductModal);
+      document.getElementById("productModal").addEventListener("click", (e) => {
+        if (e.target.id === "productModal") closeProductModal();
+      });
+      document.getElementById("modalToggleCartBtn").addEventListener("click", () => {
+        if (state.currentModalProduct) {
+          toggleSelectProduct(state.currentModalProduct);
+          updateModalButtonState();
+        }
+      });
+
+      // Modal Checklist Belanja Cepat
+      const checklistModal = document.getElementById("checklistModal");
+      document.getElementById("openChecklistBtn").addEventListener("click", () => {
+        renderChecklistModal();
+        checklistModal.classList.remove("hidden");
+        checklistModal.classList.add("flex");
+      });
+
+      const closeChecklist = () => {
+        checklistModal.classList.add("hidden");
+        checklistModal.classList.remove("flex");
+      };
+
+      document.getElementById("closeChecklistBtn").addEventListener("click", closeChecklist);
+      document.getElementById("closeChecklistDoneBtn").addEventListener("click", closeChecklist);
+      checklistModal.addEventListener("click", (e) => {
+        if (e.target.id === "checklistModal") closeChecklist();
+      });
+
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        state.selectedItems = [];
+        updateCartUI();
+        renderChecklistModal();
+        renderShowcases();
+      });
+    });
+  </script>
+</body>
+</html>
